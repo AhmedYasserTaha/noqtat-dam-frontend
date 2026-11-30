@@ -1,0 +1,51 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/utils/failure_message.dart';
+import '../../../../core/widgets/feedback_state.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../cubit/donations_cubit.dart';
+import '../widgets/donation_card.dart';
+
+/// The "Donations" tab on Home: active cases first, finished ones at the end.
+class DonationsTab extends StatelessWidget {
+  const DonationsTab({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+    final s = context.watch<DonationsCubit>().state;
+    if (s.status == DonationsStatus.loading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (s.status == DonationsStatus.failure) {
+      return ErrorState(
+        message: failureMessage(t, s.failure!),
+        retryLabel: t.retry,
+        onRetry: () => context.read<DonationsCubit>().load(),
+      );
+    }
+    return RefreshIndicator(
+      onRefresh: () => context.read<DonationsCubit>().load(),
+      child: s.items.isEmpty
+          ? ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              children: [
+                const SizedBox(height: 120),
+                EmptyState(message: t.donationsEmpty),
+              ],
+            )
+          : ListView.separated(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+              itemCount: s.items.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 12),
+              itemBuilder: (context, i) => DonationCard(
+                donation: s.items[i],
+                onTap: () => context.push('/donations/${s.items[i].id}'),
+              ),
+            ),
+    );
+  }
+}

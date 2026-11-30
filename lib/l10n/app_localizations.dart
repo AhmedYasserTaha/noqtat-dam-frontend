@@ -377,7 +377,7 @@ abstract class AppLocalizations {
   /// No description provided for @donateAction.
   ///
   /// In ar, this message translates to:
-  /// **'تبرّع'**
+  /// **'تبرع'**
   String get donateAction;
 
   /// No description provided for @filterAll.
@@ -1723,6 +1723,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المسافة خط مستقيم لنقطة المستشفى على الخريطة. النقط دي من بيانات خرائط تطوعية ومش متراجعة، فاتأكد من مكان المستشفى قبل ما تروح. المستشفيات من غير نقطة بتيجي في الآخر.'**
   String get distanceNote;
+
+  /// No description provided for @donationsTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبرعات'**
+  String get donationsTab;
+
+  /// No description provided for @bloodRequestsTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات الدم'**
+  String get bloodRequestsTab;
+
+  /// No description provided for @donationsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش حالات تبرع دلوقتي.'**
+  String get donationsEmpty;
+
+  /// No description provided for @donationRaised.
+  ///
+  /// In ar, this message translates to:
+  /// **'جمعنا {raised} من {goal} جنيه'**
+  String donationRaised(String raised, String goal);
+
+  /// No description provided for @donationDonorsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لسه مفيش متبرعين} =1{متبرع واحد} =2{متبرعين اتنين} few{{count} متبرعين} other{{count} متبرع}}'**
+  String donationDonorsCount(int count);
+
+  /// No description provided for @donationDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم بحمد الله'**
+  String get donationDone;
+
+  /// No description provided for @donationTransferTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات التحويل'**
+  String get donationTransferTitle;
+
+  /// No description provided for @donationTransferMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات التحويل لسه ما اتضافتش لحد الحالة دي. حاول بعدين.'**
+  String get donationTransferMissing;
+
+  /// No description provided for @donationCopy.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ'**
+  String get donationCopy;
+
+  /// No description provided for @donationCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم النسخ'**
+  String get donationCopied;
+
+  /// No description provided for @donationTransferNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'حوّل على الحساب ده بس. التطبيق مبيستلمش فلوس، والتحويل بتعمله من تطبيق البنك أو المحفظة بتاعتك.'**
+  String get donationTransferNote;
+
+  /// No description provided for @donationStory.
+  ///
+  /// In ar, this message translates to:
+  /// **'القصة'**
+  String get donationStory;
+
+  /// No description provided for @donationReport.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقرير الطبي'**
+  String get donationReport;
+
+  /// No description provided for @donationUpdates.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأخبار والتحديثات'**
+  String get donationUpdates;
+
+  /// No description provided for @donationNoUpdates.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش تحديثات لسه.'**
+  String get donationNoUpdates;
 }
 
 class _AppLocalizationsDelegate

@@ -150,7 +150,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get urgentLabel => 'عاجل';
 
   @override
-  String get donateAction => 'تبرّع';
+  String get donateAction => 'تبرع';
 
   @override
   String get filterAll => 'الكل';
@@ -962,4 +962,64 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get distanceNote =>
       'المسافة خط مستقيم لنقطة المستشفى على الخريطة. النقط دي من بيانات خرائط تطوعية ومش متراجعة، فاتأكد من مكان المستشفى قبل ما تروح. المستشفيات من غير نقطة بتيجي في الآخر.';
+
+  @override
+  String get donationsTab => 'تبرعات';
+
+  @override
+  String get bloodRequestsTab => 'طلبات الدم';
+
+  @override
+  String get donationsEmpty => 'مفيش حالات تبرع دلوقتي.';
+
+  @override
+  String donationRaised(String raised, String goal) {
+    return 'جمعنا $raised من $goal جنيه';
+  }
+
+  @override
+  String donationDonorsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count متبرع',
+      few: '$count متبرعين',
+      two: 'متبرعين اتنين',
+      one: 'متبرع واحد',
+      zero: 'لسه مفيش متبرعين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get donationDone => 'تم بحمد الله';
+
+  @override
+  String get donationTransferTitle => 'بيانات التحويل';
+
+  @override
+  String get donationTransferMissing =>
+      'بيانات التحويل لسه ما اتضافتش لحد الحالة دي. حاول بعدين.';
+
+  @override
+  String get donationCopy => 'نسخ';
+
+  @override
+  String get donationCopied => 'تم النسخ';
+
+  @override
+  String get donationTransferNote =>
+      'حوّل على الحساب ده بس. التطبيق مبيستلمش فلوس، والتحويل بتعمله من تطبيق البنك أو المحفظة بتاعتك.';
+
+  @override
+  String get donationStory => 'القصة';
+
+  @override
+  String get donationReport => 'التقرير الطبي';
+
+  @override
+  String get donationUpdates => 'الأخبار والتحديثات';
+
+  @override
+  String get donationNoUpdates => 'مفيش تحديثات لسه.';
 }
