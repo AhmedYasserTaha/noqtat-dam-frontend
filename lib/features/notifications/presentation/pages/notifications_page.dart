@@ -116,9 +116,11 @@ class _NotificationsPageViewState extends State<NotificationsPageView> {
                               onTap: () {
                                 context.read<NotificationsCubit>().markRead(n);
                                 context.read<FeedCubit>().load();
-                                context.go(
-                                  n.type == 'new_request' ? '/' : '/requests',
-                                );
+                                context.go(switch (n.type) {
+                                  'new_request' => '/',
+                                  'new_donation' => '/?tab=donations',
+                                  _ => '/requests',
+                                });
                               },
                               child: Container(
                                 padding: const EdgeInsets.all(14),
@@ -146,7 +148,7 @@ class _NotificationsPageViewState extends State<NotificationsPageView> {
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                       child: AppIcon(
-                                        n.type == 'new_request'
+                                        n.type == 'new_request' || n.type == 'new_donation'
                                             ? AppIcons.bloodDropFilled
                                             : n.type == 'pledge'
                                             ? AppIcons.userOutline

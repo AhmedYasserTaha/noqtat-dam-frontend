@@ -42,6 +42,10 @@ abstract final class ApiConstants {
   static String postReaction(int id) => '${post(id)}/reaction';
   static String postReport(int id) => '${post(id)}/report';
 
+  // Money donation cases (admin-managed, read-only in the app).
+  static const donationCases = '/donations';
+  static String donationCase(int id) => '$donationCases/$id';
+
   // Public translated metadata and informational content.
   static const labels = '/meta/labels';
   static const messages = '/meta/messages';

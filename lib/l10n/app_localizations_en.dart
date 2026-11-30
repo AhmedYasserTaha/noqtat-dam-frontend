@@ -959,4 +959,62 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get distanceNote =>
       'Straight-line distance to the hospital\'s pin on the map. Pins are from volunteer map data and are not reviewed, so confirm the hospital\'s location before you go. Hospitals without a pin go last.';
+
+  @override
+  String get donationsTab => 'Donations';
+
+  @override
+  String get bloodRequestsTab => 'Blood requests';
+
+  @override
+  String get donationsEmpty => 'No donation cases right now.';
+
+  @override
+  String donationRaised(String raised, String goal) {
+    return 'Raised $raised of $goal EGP';
+  }
+
+  @override
+  String donationDonorsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count donors',
+      one: '1 donor',
+      zero: 'No donors yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get donationDone => 'Completed, thank God';
+
+  @override
+  String get donationTransferTitle => 'Transfer details';
+
+  @override
+  String get donationTransferMissing =>
+      'Transfer details have not been added for this case yet. Try again later.';
+
+  @override
+  String get donationCopy => 'Copy';
+
+  @override
+  String get donationCopied => 'Copied';
+
+  @override
+  String get donationTransferNote =>
+      'Transfer to this account only. The app does not receive money; you send it from your bank or wallet app.';
+
+  @override
+  String get donationStory => 'Story';
+
+  @override
+  String get donationReport => 'Medical report';
+
+  @override
+  String get donationUpdates => 'News and updates';
+
+  @override
+  String get donationNoUpdates => 'No updates yet.';
 }

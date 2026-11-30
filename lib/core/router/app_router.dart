@@ -25,7 +25,10 @@ import '../../features/auth/presentation/pages/splash_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/complete_profile_page.dart';
-import '../../features/home_feed/presentation/pages/home_feed_page.dart';
+import '../../features/home_feed/presentation/pages/home_tabs_page.dart';
+import '../../features/donations/domain/usecases/donations_usecases.dart';
+import '../../features/donations/presentation/cubit/donation_details_cubit.dart';
+import '../../features/donations/presentation/pages/donation_details_page.dart';
 import '../../features/blood_request/presentation/pages/blood_request_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/profile/presentation/pages/edit_profile_page.dart';
@@ -122,7 +125,14 @@ GoRouter createRouter(AuthCubit auth, RouterRefresh refresh) => GoRouter(
       builder: (context, state, child) =>
           AppShell(location: state.uri.path, child: child),
       routes: [
-        GoRoute(path: '/', builder: (context, state) => const HomeFeedPage()),
+        GoRoute(
+          path: '/',
+          builder: (context, state) => HomeTabsPage(
+            initialTab: state.uri.queryParameters['tab'] == 'donations'
+                ? 1
+                : 0,
+          ),
+        ),
         GoRoute(
           path: '/requests',
           builder: (context, state) => const MyRequestsPage(),
@@ -156,6 +166,16 @@ GoRouter createRouter(AuthCubit auth, RouterRefresh refresh) => GoRouter(
       builder: (context, state) => BlocProvider(
         create: (_) => PostsCubit(getIt<GetPosts>())..load(),
         child: const PostsPage(),
+      ),
+    ),
+    GoRoute(
+      path: '/donations/:id',
+      builder: (context, state) => BlocProvider(
+        create: (_) => DonationDetailsCubit(
+          getIt<GetDonation>(),
+          int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        )..load(),
+        child: const DonationDetailsPage(),
       ),
     ),
     GoRoute(

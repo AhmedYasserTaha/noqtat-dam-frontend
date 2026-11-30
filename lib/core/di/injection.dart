@@ -35,6 +35,11 @@ import '../../features/notifications/data/repositories_impl/notifications_reposi
 import '../../features/notifications/domain/repositories/notifications_repository.dart';
 import '../../features/notifications/domain/usecases/notifications_usecases.dart';
 import '../../features/notifications/presentation/cubit/notifications_cubit.dart';
+import '../../features/donations/data/datasources/donations_remote_datasource.dart';
+import '../../features/donations/data/repositories_impl/donations_repository_impl.dart';
+import '../../features/donations/domain/repositories/donations_repository.dart';
+import '../../features/donations/domain/usecases/donations_usecases.dart';
+import '../../features/donations/presentation/cubit/donations_cubit.dart';
 import '../utils/push_registrar.dart';
 import '../utils/push_service.dart';
 import '../utils/share_service.dart';
@@ -200,4 +205,17 @@ void configureDependencies({
     ..registerLazySingleton(() => GetNotifications(getIt()))
     ..registerLazySingleton(() => MarkNotificationsRead(getIt()))
     ..registerFactory(() => NotificationsCubit(getIt(), getIt()));
+
+  // money donation cases
+  getIt
+    ..registerLazySingleton(() => DonationsRemoteDataSource(getIt()))
+    ..registerLazySingleton<DonationsRepository>(
+      () => DonationsRepositoryImpl(
+        getIt(),
+        () => getIt<ApiClient>().languageCode,
+      ),
+    )
+    ..registerLazySingleton(() => GetDonations(getIt()))
+    ..registerLazySingleton(() => GetDonation(getIt()))
+    ..registerFactory(() => DonationsCubit(getIt()));
 }
